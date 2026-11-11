@@ -167,7 +167,7 @@ class MyDayLayout : AppCompatActivity(), ActivI{
     fun fabClickListener(view: ImageView, viewContainer: FrameLayout, savedInstanceState: Bundle?){
 
 
-        if (savedInstanceState == null) {
+
             view.visibility = View.GONE
 
             viewContainer.visibility = View.VISIBLE
@@ -181,7 +181,7 @@ class MyDayLayout : AppCompatActivity(), ActivI{
                 .commit()
 
 
-        }
+
         Scroller()
         val ff = viewModel.getAll().toString()
         Log.d("FAB_TAG", "fab clicked, ${ff}")
