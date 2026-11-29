@@ -67,6 +67,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.google.gms.google.services)
 
 }
 
@@ -111,6 +112,8 @@ dependencies {
     implementation("androidx.room3:room3-runtime:$roomVersion")
     implementation(libs.androidx.adapters)
     implementation(libs.androidx.room.common.jvm)
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.firebase.inappmessaging.display)
     implementation(libs.transport.runtime)
     // room-ktx для Room 3 пока не требуется, так как поддержка корутин встроена в runtime
     ksp("androidx.room3:room3-compiler:$roomVersion")

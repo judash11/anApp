@@ -39,6 +39,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.forEach
 import kotlinx.coroutines.launch
+import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import kotlin.coroutines.coroutineContext
 
@@ -81,8 +82,10 @@ class FullscreenFragmentForm(
 
         view_ = view
         viewModel.getOne(taskIndex!!) { task ->
-        builder = Converter().toBuilder(task!!)
-
+            builder = Converter().toBuilder(task!!)
+            if(builder!!.completeTime < LocalDateTime.now()){
+                builder!!.setCondition(Condition.Overdue)
+            }
             val tvView = view.findViewById<TextView>(R.id.textView31)
             tvView.setText(builder!!.name)
 

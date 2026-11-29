@@ -4,6 +4,7 @@ package com.example.tuskmeneger.dialogs
 import android.content.Context
 
 import android.os.Bundle
+import android.util.Log
 
 import android.view.View
 import android.view.inputmethod.InputMethodManager
@@ -18,6 +19,7 @@ import com.example.tuskmeneger.MyDayLayout
 import com.example.tuskmeneger.R
 import com.example.tuskmeneger.important_layout
 import com.example.tuskmeneger.logic.Task
+import com.example.tuskmeneger.planned_layout
 import com.example.tuskmeneger.repository.Condition
 import com.example.tuskmeneger.repository.ImportanceTask
 import com.example.tuskmeneger.repository.RepositoryBD
@@ -25,8 +27,11 @@ import com.example.tuskmeneger.saportclassis.ActivI
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.LocalDateTime
+import kotlin.time.Duration.Companion.milliseconds
 
 
 class DateMenu(
@@ -158,43 +163,55 @@ class DateMenu(
 
 
 
-        parentFragmentManager.beginTransaction().apply {
+            taskBuilder.setCreateTime(LocalDateTime.now())
+            val editText = view.findViewById<EditText>(R.id.editText1)
+            taskBuilder.setName(editText.text.toString())
+            taskBuilder.setImportance(priority)
+            taskBuilder.setCondition(Condition.InProgress)
 
-        taskBuilder.setCreateTime(LocalDateTime.now())
-        val editText = view.findViewById<EditText>(R.id.editText1)
-        taskBuilder.setName(editText.text.toString())
-        taskBuilder.setImportance(priority)
-        taskBuilder.setCondition(Condition.InProgress)
-
-        if(taskBuilder.name != "") {
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-            val finalTusk = taskBuilder.Build()
+                if (taskBuilder.name != "") {
+                    val finalTusk = taskBuilder.Build()
 
-            scope.launch { RepositoryBD().Build(finalTusk) }
-            scope.launch { (requireActivity() as ActivI).Scroller() }
-        }
-        if (calendar != null) {
-            println("ccc1")
-            remove(calendar)
-        }
-        if (notification != null) {
+            scope.launch {
+                    RepositoryBD().Build(finalTusk)
+            }
+
+
+                }
+//            scope.launch { (requireActivity() as ActivI).Scroller() }
+
+            parentFragmentManager.beginTransaction().apply {
+                if (calendar != null) {
+                    println("ccc1")
+                    remove(calendar)
+                }
+                if (notification != null) {
                     println("ccc2")
                     remove(notification)
-        }
+                }
 
                 remove(this@DateMenu)
+                try {
+                    (requireActivity() as planned_layout).LinerSwicher()
+                }catch (e: Exception){
+                    Log.d("EEE",e.toString())
+                }
 
-
-        }.commit()
+            }.commit()
 
             viewFAB.visibility = View.VISIBLE
-        viewCal.visibility = View.GONE
-
-
-
+            viewCal.visibility = View.GONE
+            val activity = requireActivity() as ActivI
+        scope.launch {
+            delay(2000L.milliseconds)
+            withContext(Dispatchers.Main) {
+                activity.Scroller()
+            }
+        }
 //                val activity: ActivI = requireActivity()
 
-        println(taskBuilder.toString())
+            println(taskBuilder.toString())
 
 
         //sdfsdfdsfsdfsfdssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss
@@ -216,6 +233,7 @@ class DateMenu(
         val imm = edit.context.getSystemService(Context.INPUT_METHOD_SERVICE)
                 as InputMethodManager
         imm.hideSoftInputFromWindow(edit.windowToken, 0)
+
     }
 
 

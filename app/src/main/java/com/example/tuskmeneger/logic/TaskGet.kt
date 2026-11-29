@@ -1,11 +1,11 @@
 package com.example.tuskmeneger.logic
 
 import com.example.tuskmeneger.core.GetColumn
-import com.example.tuskmeneger.core.TaskEntity
 import com.example.tuskmeneger.repository.Condition
 import com.example.tuskmeneger.repository.ImportanceTask
 import com.example.tuskmeneger.repository.Repetition
 import java.time.LocalDateTime
+import java.util.UUID
 
 class TaskGet {
 
@@ -20,6 +20,7 @@ class TaskGet {
          repetition1: Repetition,
          condition: Condition,
          importance: ImportanceTask,
+         notificationID: UUID,
          body: String
     ): Task{
         val builder = Task.Builder()
@@ -30,6 +31,7 @@ class TaskGet {
         builder.setImportance(importance)
         builder.setCondition(condition)
         builder.setReminder(reminder)
+        builder.setNotificationID(notificationID)
         builder.setCompleteTime(completeTime)
         return builder.Build()
     }

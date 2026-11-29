@@ -3,9 +3,11 @@ package com.example.tuskmeneger.saportclassis
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.graphics.Paint
 import android.text.Layout
 import android.util.Log
+import android.util.Range
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -25,10 +27,14 @@ import com.example.tuskmeneger.R
 import com.example.tuskmeneger.logic.Task
 import com.example.tuskmeneger.repository.Condition
 import com.example.tuskmeneger.repository.ImportanceTask
+import com.example.tuskmeneger.repository.ReminderTask
 import com.example.tuskmeneger.repository.TaskViewModel
 import kotlinx.coroutines.launch
+import org.w3c.dom.Text
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.temporal.TemporalAdjusters
 
 class LayoutBasicEl(
 //    private val activity: AppCompatActivity,
@@ -66,8 +72,6 @@ class LayoutBasicEl(
 
         )
         linearParam.leftMargin = 70
-
-
         linearParam.topMargin = 10
 
 
@@ -79,7 +83,11 @@ class LayoutBasicEl(
                     scroll.removeAllViews()
                     tasks.forEachIndexed { index, task ->
                         this.task_ = task
-
+                        if (task_!!.completeTime < LocalDateTime.now()) {
+                            var builder = Converter().toBuilder(task_!!)
+                            builder.setCondition(Condition.Overdue)
+                            task_ = builder.Build()
+                        }
                         if(get == WGetData.Today){
                             if(task_!!.completeTime.toLocalDate().equals(LocalDate.now())) {
                                 Scroll(
@@ -92,6 +100,7 @@ class LayoutBasicEl(
                                     viewModel,
                                     scroll
                                 )
+                                Log.d("Scroller","WGetData.Today")
                             }
                         }else if(get == WGetData.Hard){
 
@@ -106,118 +115,100 @@ class LayoutBasicEl(
                                         viewModel,
                                         scroll
                                     )
+                                    Log.d("Scroller","WGetData.Hard")
                                 }
+                        }else if (get == WGetData.Explain){
+                            if(task_!!.completeTime < LocalDateTime.now())
+
+
+                            if (task_!!.condition == Condition.Overdue){
+                                Scroll(
+                                    context,
+                                    linearParam,
+                                    activity,
+                                    constraintt,
+                                    index,
+                                    task,
+                                    viewModel,
+                                    scroll
+                                )
+                                Log.d("Scroller","WGetData.Explain")
+                            }
+                        }else if (get == WGetData.NextDay){
+
+                            if (task_!!.completeTime == LocalDate
+                                    .now()
+                                    .plusDays(1)
+                                ){
+                                Scroll(
+                                    context,
+                                    linearParam,
+                                    activity,
+                                    constraintt,
+                                    index,
+                                    task,
+                                    viewModel,
+                                    scroll
+                                )
+                                Log.d("Scroller","WGetData.NextDay")
+                            }
+                        }else if (get == WGetData.ThisWeek) {
+
+                            val now = LocalDateTime.now()
+                            val startOfWeek = now
+                                .with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+                                .toLocalDate()
+                                .atStartOfDay()
+
+
+                            val endOfWeek = now
+                                .with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
+                                .toLocalDate()
+                                .atTime(23, 59, 59, 999_999_999)
+                            if (!task_!!.completeTime.isBefore(startOfWeek) &&
+                                !task_!!.completeTime.isAfter(endOfWeek)
+                            ) {
+                                Scroll(
+                                    context,
+                                    linearParam,
+                                    activity,
+                                    constraintt,
+                                    index,
+                                    task,
+                                    viewModel,
+                                    scroll
+                                )
+                                Log.d("Scroller","WGetData.ThisWeek")
+                            }
+                        }else if(get == WGetData.Later){
+                            if(task_!!.completeTime > LocalDateTime.now()){
+                                Scroll(
+                                    context,
+                                    linearParam,
+                                    activity,
+                                    constraintt,
+                                    index,
+                                    task,
+                                    viewModel,
+                                    scroll
+                                )
+                                Log.d("Scroller","WGetData.Later")
+                            }
+                        }else if(get == WGetData.All){
+
+                                Scroll(
+                                    context,
+                                    linearParam,
+                                    activity,
+                                    constraintt,
+                                    index,
+                                    task,
+                                    viewModel,
+                                    scroll
+                                )
+                                Log.d("Scroller","WGetData.All")
+
                         }
-//                        if(task_!!.completeTime.toLocalDate().equals(LocalDate.now())) {
-//                            val constraint = ConstraintLayout(context).apply {
-//                                layoutParams = linearParam
-//                                setBackgroundResource(R.drawable.background_task)
-//                                isClickable = true
-//                                setOnClickListener {
-//
-//                                 activity.supportFragmentManager.beginTransaction()
-//                                        .replace(constraintt,
-//                                            FullscreenFragmentForm.newInstance(
-//                                                "Мой день",
-//                                                index,
-//                                                constraintt
-//                                            )
-//                                        ).commit()
-//
-//                                }
-//                            }
-//                            val text = TextView(context).apply {
-//                                id = View.generateViewId()
-//                                text = task_!!.body
-//                                textSize = 18f
-//                            }
-//                            if(task_!!.completeTime < LocalDateTime.now()){
-//                                val taskb = Converter().toBuilder(task_!!)
-//                                taskb.setCondition(Condition.Overdue)
-//                                task_ = taskb.Build()
-//                            }
-//                            if (task.condition == Condition.Сompleted) {
-//                                text.paintFlags = text.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-//                            }
-//
-//
-//                            val starSelector = ImageView(context).apply {
-//                                id = View.generateViewId()
-//                                setImageResource(R.drawable.star_selector)
-//                                isClickable = true
-//                                if(task.importance == ImportanceTask.Easy){
-//                                    isSelected = false
-//                                }else if(task.importance == ImportanceTask.Hard){
-//                                    isSelected = true
-//                                }
-//                                setOnClickListener {
-//                                    Log.d("STAR_TAG", "star clicked, task=${task.importance}")
-//                                    isSelected = !isSelected
-//                                    val builder = Task.Builder().apply {
-//                                        setBody(task_!!.body)
-//                                        setCondition(task_!!.condition)
-//                                        setCompleteTime(task_!!.completeTime)
-//                                        setCreateTime(task_!!.createTime)
-//                                        setRepetition(task_!!.repetition1)
-//                                        setReminder(task_!!.reminder)
-//                                    }
-//                                    if (isSelected){
-//                                        builder.setImportance(ImportanceTask.Hard)
-//                                    }else{
-//                                        builder.setImportance(ImportanceTask.Easy)
-//
-//                                    }
-//
-//                                    viewModel.updateTask(builder.Build(),index)
-//
-//                                }
-//                            }
-//
-//                            constraint.addView(text)
-//                            constraint.addView(starSelector)
-//
-//                            val constraintSet = ConstraintSet()
-//                            constraintSet.clone(constraint)
-//                            constraintSet.connect(
-//                                text.id,
-//                                ConstraintSet.START,
-//                                ConstraintSet.PARENT_ID,
-//                                ConstraintSet.START,
-//                                180
-//                            )
-//                            constraintSet.connect(
-//                                text.id,
-//                                ConstraintSet.TOP,
-//                                ConstraintSet.PARENT_ID,
-//                                ConstraintSet.TOP,
-//                                0
-//                            )
-//                            constraintSet.connect(
-//                                starSelector.id,
-//                                ConstraintSet.START,
-//                                ConstraintSet.PARENT_ID,
-//                                ConstraintSet.START,
-//                                20
-//                            )
-//                            constraintSet.connect(
-//                                starSelector.id,
-//                                ConstraintSet.TOP,
-//                                ConstraintSet.PARENT_ID,
-//                                ConstraintSet.TOP,
-//                                0
-//                            )
-//                            constraintSet.applyTo(constraint)
-//
-//
-//
-//                            constraint.background = R.color.black.toDrawable()
-//
-//
-//
-//                            constraint.layoutParams = linearParam
-//                            constraint.setBackgroundResource(R.drawable.background_task)
-//                            scroll.addView(constraint)
-//                        }
                     }
                 }
             }
@@ -251,15 +242,18 @@ class LayoutBasicEl(
 //                                    }
             }
         }
-        val text = TextView(context).apply {
-            id = View.generateViewId()
-            text = task.name
-            textSize = 18f
-        }
         if(task_!!.completeTime < LocalDateTime.now()){
             val taskb = Converter().toBuilder(task_!!)
             taskb.setCondition(Condition.Overdue)
             task_ = taskb.Build()
+        }
+        val text = TextView(context).apply {
+            id = View.generateViewId()
+            text = task.name
+            if (task.condition == Condition.Overdue){
+                paintFlags = paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+            }
+            textSize = 18f
         }
         if (task_!!.condition == Condition.Сompleted) {
             text.paintFlags = text.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG

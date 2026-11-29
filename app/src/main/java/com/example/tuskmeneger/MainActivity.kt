@@ -1,23 +1,43 @@
 package com.example.tuskmeneger
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
 import com.example.tuskmeneger.core.AppDataBase
 import com.example.tuskmeneger.core.getContextApp
+import com.example.tuskmeneger.notification.Channel
+import com.example.tuskmeneger.notification.Grant
+import com.example.tuskmeneger.notification.NotificationCreates
+import com.example.tuskmeneger.notification.SetNotificationLogic
+import com.example.tuskmeneger.repository.RepositoryBD
 import com.example.tuskmeneger.repository.TaskViewModel
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+import java.time.LocalDateTime
+import kotlin.coroutines.CoroutineContext
 
 
 class MainActivity : AppCompatActivity() {
@@ -26,10 +46,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
+        Grant(this).Permission()
+        Channel(this).createNotificationChannel()
 //        viewModel.delTask()//удалить
 
-
+        NotificationCreates().Push("cообщение", LocalDateTime.now())
         val myDay_button = findViewById<FrameLayout>(R.id.frameLayout1)
         myDay_button.setOnClickListener {
                 myDayButton()
@@ -190,6 +211,10 @@ class MainActivity : AppCompatActivity() {
         }
         dialog.show()
     }
+
+
+
+
 
 
 }

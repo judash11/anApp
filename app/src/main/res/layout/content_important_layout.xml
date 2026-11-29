@@ -7,7 +7,15 @@
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
     android:background="#0B0B0B"
     android:id="@+id/main2">
-
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/mainconstrate1"
+        android:clickable="false"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
     <ImageView
         android:id="@+id/imageView28"
         android:layout_width="66dp"
@@ -41,6 +49,8 @@
         android:layout_width="match_parent"
         android:layout_height="667dp"
         android:layout_marginTop="60dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -86,4 +96,5 @@
         android:visibility="visible"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

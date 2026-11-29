@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "8944772871",
+    "project_id": "tusk-meneger",
+    "storage_bucket": "tusk-meneger.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:8944772871:android:720dab215f785d4569c7a2",
+        "android_client_info": {
+          "package_name": "com.example.tuskmeneger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAN9zbYU9jM_2td1wSi60LNOEMhV5Qxi2M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

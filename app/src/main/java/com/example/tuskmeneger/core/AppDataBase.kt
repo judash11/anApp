@@ -44,6 +44,7 @@ abstract class AppDataBase : RoomDatabase(){
                         }
                     }
                 )
+//                    .fallbackToDestructiveMigration(dropAllTables = true)
                     .build()
                     .also { INSTANCE = it }
             }

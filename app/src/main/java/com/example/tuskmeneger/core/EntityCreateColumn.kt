@@ -25,8 +25,8 @@ class EntityCreateColumn (
         repetition = this.task.repetition1,
         condition = this.task.condition,
         importance = this.task.importance,
+        notificationID = this.task.notificationID,
         body = this.task.body
-
     )
 //      suspend fun GetAll(): List<TaskEntity>{
 //          return taskBD.GetAllTask()

@@ -4,22 +4,31 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    android:background="@color/black">
-
-
-    <ImageView
-        android:id="@+id/imageFABButtonMDLayout3"
-        android:layout_width="115dp"
-        android:layout_height="114dp"
-        android:layout_marginEnd="32dp"
-        android:layout_marginBottom="32dp"
-        android:clickable="true"
-        android:elevation="10dp"
-        android:visibility="visible"
+    android:background="@color/black"
+    android:id="@+id/main3"
+    >
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/mainconstrate3"
+        android:clickable="false"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:srcCompat="@drawable/plus3" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imageFABButtonMDLayout3"
+            android:layout_width="115dp"
+            android:layout_height="114dp"
+            android:layout_marginEnd="32dp"
+            android:layout_marginBottom="32dp"
+            android:clickable="true"
+            android:elevation="10dp"
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:srcCompat="@drawable/plus3" />
 
     <ImageView
         android:id="@+id/imageView23"
@@ -140,28 +149,41 @@
 
     </FrameLayout>
 
-    <FrameLayout
-        android:id="@+id/frameContainerPlanned"
-        android:layout_width="360dp"
-        android:layout_height="105dp"
-        android:background="#00242424"
-        android:visibility="gone"
+
+
+
+
+
+
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="332dp"
+        android:layout_height="518dp"
+        android:id="@+id/linearConstraint"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="@+id/expandable_layout"
+        app:layout_constraintTop_toTopOf="@+id/expandable_layout">
 
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-    </FrameLayout>
+            <LinearLayout
+                android:id="@+id/linearScrollPlanet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-    <FrameLayout
-        android:id="@+id/CalendarFramePlanned"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="#242424"
-        android:visibility="visible"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+            </LinearLayout>
+        </ScrollView>
 
+    </androidx.constraintlayout.widget.ConstraintLayout>
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/constraintLayout101"
         android:layout_width="211dp"
@@ -246,8 +268,10 @@
                     android:gravity="center"
                     android:text="Завтра"
                     android:textColor="@color/white"
-                    app:layout_constraintStart_toEndOf="@+id/imageView26"
-                    tools:layout_editor_absoluteY="0dp" />
+                    app:layout_constraintStart_toEndOf="@+id/imageView26">
+
+                </TextView>
+
 
                 <ImageView
                     android:id="@+id/imageView26"
@@ -323,7 +347,7 @@
                     android:layout_height="match_parent"
                     android:layout_marginStart="9dp"
                     android:gravity="center"
-                    android:text="Все запланированые"
+                    android:text="Все запланированные"
                     android:textColor="@color/white"
                     app:layout_constraintStart_toEndOf="@+id/imageView30"
                     tools:layout_editor_absoluteY="9dp" />
@@ -342,7 +366,24 @@
 
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-
-
+        <FrameLayout
+            android:id="@+id/CalendarFramePlanned"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#242424"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    <FrameLayout
+      android:id="@+id/frameContainerPlanned"
+      android:layout_width="360dp"
+      android:layout_height="105dp"
+      android:background="#00242424"
+      android:visibility="gone"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      tools:layout_editor_absoluteY="0dp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

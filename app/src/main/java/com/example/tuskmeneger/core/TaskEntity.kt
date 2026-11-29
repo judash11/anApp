@@ -7,6 +7,7 @@ import com.example.tuskmeneger.repository.Condition
 import com.example.tuskmeneger.repository.ImportanceTask
 import com.example.tuskmeneger.repository.Repetition
 import java.time.LocalDateTime
+import java.util.UUID
 
 @Entity(tableName = "task")
 data class TaskEntity(
@@ -19,5 +20,6 @@ data class TaskEntity(
     val repetition: Repetition,
     val condition: Condition,
     val importance: ImportanceTask,
+    var notificationID: UUID,
     val body: String
 )

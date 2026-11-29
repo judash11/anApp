@@ -135,13 +135,7 @@ class MyDayLayout : AppCompatActivity(), ActivI{
 
 
             val scroll = findViewById<LinearLayout>(R.id.linearScrollMyDay)
-//            val linearParam = LinearLayout.LayoutParams(
-//                675,
-//                LinearLayout.LayoutParams.WRAP_CONTENT
-//
-//            )
-//            linearParam.leftMargin = 70
-//            linearParam.topMargin = 10
+
 
 
 
