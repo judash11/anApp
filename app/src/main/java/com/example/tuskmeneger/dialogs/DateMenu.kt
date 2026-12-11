@@ -15,11 +15,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.os.bundleOf
 
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentContainerView
 import com.example.tuskmeneger.MyDayLayout
 import com.example.tuskmeneger.R
 import com.example.tuskmeneger.important_layout
 import com.example.tuskmeneger.logic.Task
 import com.example.tuskmeneger.planned_layout
+import com.example.tuskmeneger.repition.RepeatLogic
 import com.example.tuskmeneger.repository.Condition
 import com.example.tuskmeneger.repository.ImportanceTask
 import com.example.tuskmeneger.repository.RepositoryBD
@@ -44,12 +46,14 @@ class DateMenu(
         var CALENDARFRAMEID = "calendarFrameId"
 
         var PRIORITY = "priority"
+
         fun newInstance(fab: Int,cal: Int,pri: ImportanceTask): DateMenu{
             return DateMenu().apply {
                 arguments = bundleOf(
                     FAB to fab,
                     CALENDARFRAMEID to cal,
                     PRIORITY to pri,
+
                 )
             }
         }
@@ -137,6 +141,7 @@ class DateMenu(
         }
     }
 
+
     if (editText != null) {
         showKeyboard(editText)
     }
@@ -149,6 +154,7 @@ class DateMenu(
 
     fun arrowClickListener(view: EditText, viewFAB: ImageView, viewCal: FrameLayout): Boolean {
         println("arr")
+
 
         hideKeyboard(view)
         val text: String = view.text.toString()
@@ -172,6 +178,7 @@ class DateMenu(
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
                 if (taskBuilder.name != "") {
                     val finalTusk = taskBuilder.Build()
+                    RepeatLogic.RepeatBuilder().setRepeat(finalTusk,requireActivity().applicationContext)
 
             scope.launch {
                     RepositoryBD().Build(finalTusk)

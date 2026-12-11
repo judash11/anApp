@@ -7,6 +7,7 @@ import com.example.tuskmeneger.repository.ReminderTask
 import com.example.tuskmeneger.repository.Repetition
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import java.util.UUID
 
 class Converters {
 
@@ -30,6 +31,14 @@ class Converters {
 //    @ColumnTypeConverter
 //    fun toCompleteTime(completeTime: String?) =
 //        completeTime?.let { LocalDateTime.parse(it,format) }
+
+    @ColumnTypeConverter
+    fun fromUUID(uuid: UUID): String? =
+        uuid?.toString()
+
+    @ColumnTypeConverter
+    fun toUUID(uuid: String) : UUID? =
+        UUID.fromString(uuid)
 
 
     @ColumnTypeConverter

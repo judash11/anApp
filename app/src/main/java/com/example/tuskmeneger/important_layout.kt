@@ -60,7 +60,9 @@ class important_layout : AppCompatActivity(), ActivI {
         viewContainer.visibility = View.VISIBLE
 
         if (savedInstanceState == null) {
-            val dateMenu = DateMenu.newInstance(R.id.imageFABButtonMDLayout4,R.id.CalendarFrameImportant,
+            val dateMenu = DateMenu.newInstance(
+                R.id.imageFABButtonMDLayout4,
+                R.id.CalendarFrameImportant,
                 ImportanceTask.Hard)
             supportFragmentManager.beginTransaction()
                 .replace(R.id.frameContainerImportant, dateMenu)

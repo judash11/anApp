@@ -168,7 +168,7 @@ class MyDayLayout : AppCompatActivity(), ActivI{
             val dateMenu = DateMenu.newInstance(
                 R.id.imageFABButtonMDLayout,
                 R.id.CalendarFrame,
-                ImportanceTask.Easy,
+                ImportanceTask.Easy
                 )
             supportFragmentManager.beginTransaction()
                 .replace(R.id.frameContainer, dateMenu)

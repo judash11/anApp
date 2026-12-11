@@ -120,6 +120,7 @@
 
         </FrameLayout>
 
+
         <FrameLayout
             android:id="@+id/frameContainer"
             android:layout_width="360dp"
@@ -128,11 +129,7 @@
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent">
-
-
-        </FrameLayout>
-
+            app:layout_constraintStart_toStartOf="parent"/>
         <FrameLayout
             android:id="@+id/CalendarFrame"
             android:layout_width="wrap_content"
@@ -140,7 +137,10 @@
             android:background="#242424"
             android:visibility="visible"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent" >
+
+
+        </FrameLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

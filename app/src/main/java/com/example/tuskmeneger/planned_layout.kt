@@ -103,13 +103,16 @@ class planned_layout : AppCompatActivity(), ActivI {
             planned()
         }
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val scroll = findViewById<LinearLayout>(R.id.linearScrollPlanet)
         scope.launch {
             delay(5000L.milliseconds)
             withContext(Dispatchers.Main) {
                 Scroller()
-                FabSwich()
+               fab.visibility = scroll.visibility
+
             }
         }
+
 
     }
 
@@ -147,7 +150,9 @@ class planned_layout : AppCompatActivity(), ActivI {
         LinerSwicher()
         FabSwich()
         if (savedInstanceState == null) {
-            val dateMenu = DateMenu.newInstance(R.id.imageFABButtonMDLayout3,R.id.CalendarFramePlanned,
+            val dateMenu = DateMenu.newInstance(
+                R.id.imageFABButtonMDLayout3,
+                R.id.CalendarFramePlanned,
                 ImportanceTask.Easy)
             supportFragmentManager.beginTransaction()
                 .replace(R.id.frameContainerPlanned, dateMenu)
@@ -177,7 +182,7 @@ class planned_layout : AppCompatActivity(), ActivI {
 
     override fun Scroller() {
         Log.d("Scroller","start")
-        FabSwich()
+
         if(pubGet == WGetData.Explain){
             lifecycleScope.launch {
 

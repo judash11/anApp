@@ -50,7 +50,7 @@ class MainActivity : AppCompatActivity() {
         Channel(this).createNotificationChannel()
 //        viewModel.delTask()//удалить
 
-        NotificationCreates().Push("cообщение", LocalDateTime.now())
+//        NotificationCreates().Push("cообщение", LocalDateTime.now())
         val myDay_button = findViewById<FrameLayout>(R.id.frameLayout1)
         myDay_button.setOnClickListener {
                 myDayButton()
@@ -67,20 +67,20 @@ class MainActivity : AppCompatActivity() {
                 plannedButton()
             }
 
-        val appointed_button = findViewById<FrameLayout>(R.id.frameLayout4)
-        appointed_button.setOnClickListener {
-                appointedButton()
-            }
-
-        val tasks_button = findViewById<FrameLayout>(R.id.frameLayout5)
-        tasks_button.setOnClickListener {
-                tasksButton()
-            }
-
-        val plusButton = findViewById<FrameLayout>(R.id.plusButton)
-        plusButton.setOnClickListener {
-            plusButton()
-        }
+//        val appointed_button = findViewById<FrameLayout>(R.id.frameLayout4)
+//        appointed_button.setOnClickListener {
+//                appointedButton()
+//            }
+//
+//        val tasks_button = findViewById<FrameLayout>(R.id.frameLayout5)
+//        tasks_button.setOnClickListener {
+//                tasksButton()
+//            }
+//
+//        val plusButton = findViewById<FrameLayout>(R.id.plusButton)
+//        plusButton.setOnClickListener {
+//            plusButton()
+//        }
 
     }
 
@@ -108,88 +108,88 @@ class MainActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    fun appointedButton(){
-        println("appointedButton")
-        val intent = Intent(this, assigned_to_me_layout::class.java)
-        startActivity(intent)
-    }
+//    fun appointedButton(){
+//        println("appointedButton")
+//        val intent = Intent(this, assigned_to_me_layout::class.java)
+//        startActivity(intent)
+//    }
+//
+//    fun tasksButton(){
+//        println("tasksButton")
+//        val intent = Intent(this, Tasks::class.java)
+//        startActivity(intent)
+//    }
 
-    fun tasksButton(){
-        println("tasksButton")
-        val intent = Intent(this, Tasks::class.java)
-        startActivity(intent)
-    }
-
-    fun scrollLiner(textView: TextView) {
-          val scroll_LinerLayout = findViewById<LinearLayout>(R.id.scrollLine1)
-
-
-
-
-        val frameLayout = FrameLayout(this).apply {
-            layoutParams = FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-            )
-        }
-        frameLayout.isClickable = true
-
-
-
-
-
-
-        val constraintLayout = ConstraintLayout(this).apply {
-            layoutParams = FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-            )
-            setPadding(-10, 22, 16, 16)
-            id = View.generateViewId()
-        }
-
-        // 3. TextView (слева)
-        val text = textView
-
-
-        val textParams = ConstraintLayout.LayoutParams(
-            0, // width = 0dp (растягивается)
-            ConstraintLayout.LayoutParams.WRAP_CONTENT
-        ).apply {
-            topToTop = ConstraintLayout.LayoutParams.PARENT_ID
-            bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID
-            startToEnd = ConstraintLayout.LayoutParams.PARENT_ID
-            // привяжем к картинке после её создания (см. ниже)
-        }
-
-        // 4. ImageView (справа)
-        val imageView = ImageView(this).apply {
-            setImageResource(R.drawable.dicks)
-            id = View.generateViewId()
-        }
-
-
-        val imageParams = ConstraintLayout.LayoutParams(
-            210,   // width
-            46
-        ).apply{
-            topToTop = ConstraintLayout.LayoutParams.PARENT_ID
-            bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID
-            startToStart = ConstraintLayout.LayoutParams.PARENT_ID
-
-        }
-
-        // Теперь связываем текст с картинкой: текст заканчивается там, где начинается картинка
-        textParams.startToEnd = imageView.id
-
-        // 5. Собираем иерархию
-        constraintLayout.addView(text, textParams)
-        constraintLayout.addView(imageView, imageParams)
-        frameLayout.addView(constraintLayout)
-
-        
-        scroll_LinerLayout.addView(frameLayout)
-    }
+//    fun scrollLiner(textView: TextView) {
+//          val scroll_LinerLayout = findViewById<LinearLayout>(R.id.scrollLine1)
+//
+//
+//
+//
+//        val frameLayout = FrameLayout(this).apply {
+//            layoutParams = FrameLayout.LayoutParams(
+//                FrameLayout.LayoutParams.MATCH_PARENT,
+//                FrameLayout.LayoutParams.MATCH_PARENT
+//            )
+//        }
+//        frameLayout.isClickable = true
+//
+//
+//
+//
+//
+//
+//        val constraintLayout = ConstraintLayout(this).apply {
+//            layoutParams = FrameLayout.LayoutParams(
+//                FrameLayout.LayoutParams.MATCH_PARENT,
+//                FrameLayout.LayoutParams.MATCH_PARENT
+//            )
+//            setPadding(-10, 22, 16, 16)
+//            id = View.generateViewId()
+//        }
+//
+//        // 3. TextView (слева)
+//        val text = textView
+//
+//
+//        val textParams = ConstraintLayout.LayoutParams(
+//            0, // width = 0dp (растягивается)
+//            ConstraintLayout.LayoutParams.WRAP_CONTENT
+//        ).apply {
+//            topToTop = ConstraintLayout.LayoutParams.PARENT_ID
+//            bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID
+//            startToEnd = ConstraintLayout.LayoutParams.PARENT_ID
+//            // привяжем к картинке после её создания (см. ниже)
+//        }
+//
+//        // 4. ImageView (справа)
+//        val imageView = ImageView(this).apply {
+//            setImageResource(R.drawable.dicks)
+//            id = View.generateViewId()
+//        }
+//
+//
+//        val imageParams = ConstraintLayout.LayoutParams(
+//            210,   // width
+//            46
+//        ).apply{
+//            topToTop = ConstraintLayout.LayoutParams.PARENT_ID
+//            bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID
+//            startToStart = ConstraintLayout.LayoutParams.PARENT_ID
+//
+//        }
+//
+//        // Теперь связываем текст с картинкой: текст заканчивается там, где начинается картинка
+//        textParams.startToEnd = imageView.id
+//
+//        // 5. Собираем иерархию
+//        constraintLayout.addView(text, textParams)
+//        constraintLayout.addView(imageView, imageParams)
+//        frameLayout.addView(constraintLayout)
+//
+//
+//        scroll_LinerLayout.addView(frameLayout)
+//    }
 
     fun plusButton(){
         val input = EditText(this).apply {
